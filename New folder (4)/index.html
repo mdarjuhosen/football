@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Match Poster Generator - Gallery Upload</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-body: #090d16;
+            --panel-bg: #131c2e;
+            --accent-color: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            font-family: 'Poppins', sans-serif;
+            color: #f8fafc;
+            padding: 20px;
+        }
+
+        /* Control Panel Styles */
+        .admin-panel {
+            background: var(--panel-bg);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .form-label { font-weight: 600; color: var(--accent-color); font-size: 0.9rem; text-transform: uppercase; }
+        .form-control { background: #090d16; border: 1px solid #243554; color: white; }
+        .form-control:focus { background: #131c2e; color: white; border-color: var(--accent-color); box-shadow: none; }
+        
+        /* File Input Custom Style */
+        .form-control[type="file"] {
+            padding: 6px 12px;
+        }
+
+        /* POSTER CONTAINER (1:1 Square, No Round Corners) */
+        .poster-container {
+            width: 100%;
+            max-width: 450px;
+            aspect-ratio: 1 / 1; 
+            background-color: #000000;
+            
+            /* বিন্দু বিন্দু ডিজিটাল গ্রিড ডিজাইন */
+            /* background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px); */
+            background-size: 16px 16px;
+            
+            margin: 0 auto;
+            position: relative;
+            border-radius: 0px; 
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 15px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+        }
+
+        /* Top Slim Accent Bar */
+        .poster-container::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 6px;
+            background: #ffffff;
+            z-index: 5;
+        }
+
+        /* Top Title - "GROUP C" */
+        .p-main-title { 
+            font-family: 'Orbitron', sans-serif; 
+            font-size: 40px; 
+            font-weight: 900; 
+            margin-bottom: 2px; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            color: #ffffff;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+            white-space: nowrap; 
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            z-index: 3;
+        }
+        
+        .p-schedule { font-family: 'Orbitron', sans-serif; font-size: 0.95rem; color: #ffffff; font-weight: 600; letter-spacing: 1px; margin-bottom: 25px; text-transform: uppercase; text-shadow: 0 2px 8px rgba(0,0,0,0.9); position: relative; z-index: 3; }
+
+        /* Match Box Container */
+        .match-box {
+            background: rgba(0, 0, 0, 0.65);
+            width: 95%;
+            border-radius: 15px;
+            padding: 15px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            position: relative;
+            z-index: 3;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .team-column { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 8px; 
+            width: 40%;
+        }
+        
+        .team-name { 
+            font-family: 'Orbitron', sans-serif; 
+            font-size: 1.1rem; 
+            letter-spacing: 1px; 
+            text-transform: uppercase; 
+            font-weight: 800; 
+            color: #ffffff; 
+            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+            text-align: center;
+        }
+        
+        /* Premium Leaf Shape Flags */
+        .flag-wrapper {
+            width: 90px; 
+            height: 60px;
+            border: 2px solid #ffffff;
+            overflow: hidden;
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.6);
+            background: #111; /* ছবি লোড হওয়ার আগের ব্যাকগ্রাউন্ড */
+        }
+        .shape-left { border-radius: 18px 0 18px 0; }
+        .shape-right { border-radius: 0 18px 0 18px; }
+        .flag-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+        .vs-column {
+            width: 20%;
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+        }
+        .vs-text { 
+            font-family: 'Orbitron', sans-serif; 
+            font-size: 1rem; 
+            font-weight: 900; 
+            color: #ffffff;
+        }
+
+        /* Bottom Info Area */
+        .bottom-split-row {
+            position: absolute; 
+            bottom: 30px; 
+            width: 88%;
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            z-index: 3;
+        }
+
+        .p-stage-info { 
+            font-family: 'Orbitron', sans-serif; 
+            font-size: 0.8rem; 
+            color: #ffffff; 
+            letter-spacing: 1px; 
+            text-transform: uppercase; 
+            font-weight: bold;
+            margin: 0;
+            text-align: left;
+            max-width: 75%;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.9);
+        }
+
+        .tournament-logo { height: 35px; width: auto; filter: invert(1) drop-shadow(0 2px 6px rgba(0,0,0,0.6)); }
+
+        /* Action Buttons */
+        .btn-download {
+            background: transparent; border: 2px solid #ffffff; padding: 12px 25px;
+            border-radius: 30px; color: #ffffff; font-weight: bold; width: 100%;
+            margin-top: 20px; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-download:hover { background: #ffffff; color: #000; transform: translateY(-2px); box-shadow: 0 0 25px rgba(255,255,255,0.3); }
+
+        /* Responsive Optimization */
+        @media (max-width: 480px) {
+            .poster-container { padding: 25px 10px; }
+            .p-main-title { font-size: 32px; } 
+            .team-name { font-size: 0.95rem; }
+            .flag-wrapper { width: 75px; height: 50px; }
+            .bottom-split-row { bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row align-items-center min-vh-100">
+        
+        <div class="col-lg-5">
+            <div class="admin-panel">
+                <h4 class="mb-4 text-white"><i class="fa-solid fa-sliders me-2"></i> পোস্টার কন্ট্রোল প্যানেল</h4>
+                
+                <div class="row g-3">
+                    <div class="col-md-12">
+                        <label class="form-label">প্রধান শিরোনাম (উপরের লেখা)</label>
+                        <input type="text" id="inMainTitle" class="form-control" value="GROUP C">
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">ম্যাচের সময়</label>
+                        <input type="text" id="inSchedule" class="form-control" value="Tomorrow, 4:00AM">
+                    </div>
+                    
+                    <hr class="my-1 opacity-25">
+                    
+                    <div class="col-md-6">
+                        <label class="form-label">দল ১ এর নাম</label>
+                        <input type="text" id="inTeam1" class="form-control" value="Brazil">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">দল ১ এর পতাকা (গ্যালারি)</label>
+                        <input type="file" id="inFlagFile1" class="form-control" accept="image/*">
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <label class="form-label">দল ২ এর নাম</label>
+                        <input type="text" id="inTeam2" class="form-control" value="Morocco">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">দল ২ এর পতাকা (গ্যালারি)</label>
+                        <input type="file" id="inFlagFile2" class="form-control" accept="image/*">
+                    </div>
+
+                    <hr class="my-1 opacity-25">
+
+                    <div class="col-md-12">
+                        <label class="form-label">নিচের ইনফো (বাম পাশ)</label>
+                        <input type="text" id="inStageInfo" class="form-control" value="FIFA WORLD CUP 2026">
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">পোস্টারের ব্যাকগ্রাউন্ড ইমেজ (গ্যালারি)</label>
+                        <input type="file" id="inBgFile" class="form-control" accept="image/*">
+                    </div>
+                </div>
+                
+                <button id="downloadBtn" class="btn btn-download">
+                    <i class="fa-solid fa-download me-2"></i> Download Poster (1:1)
+                </button>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div id="posterArea" class="poster-container">
+                
+                <h1 id="outMainTitle" class="p-main-title">GROUP C</h1>
+                <div id="outSchedule" class="p-schedule">Tomorrow, 4:00AM</div>
+
+                <div class="match-box">
+                    <div class="team-column">
+                        <div class="flag-wrapper shape-left">
+                            <img id="outFlag1" src="https://flagcdn.com/br.svg" alt="Flag">
+                        </div>
+                        <div id="outTeam1" class="team-name">Brazil</div>
+                    </div>
+
+                    <div class="vs-column">
+                        <div class="vs-text">VS</div>
+                    </div>
+
+                    <div class="team-column">
+                        <div class="flag-wrapper shape-right">
+                            <img id="outFlag2" src="https://flagcdn.com/ma.svg" alt="Flag">
+                        </div>
+                        <div id="outTeam2" class="team-name">Morocco</div>
+                    </div>
+                </div>
+
+                <div class="bottom-split-row">
+                    <div id="outStageInfo" class="p-stage-info">FIFA WORLD CUP 2026</div>
+                    <img src="https://digitalhub.fifa.com/m/1a33060ce1c1c4d6/original/WC26_Logo.png" class="tournament-logo" alt="FIFA Logo">
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+    // --- Real-time Text Sync ---
+    const textInputs = ['inMainTitle', 'inSchedule', 'inTeam1', 'inTeam2', 'inStageInfo'];
+    const textOutputs = ['outMainTitle', 'outSchedule', 'outTeam1', 'outTeam2', 'outStageInfo'];
+
+    textInputs.forEach((id, index) => {
+        document.getElementById(id).addEventListener('input', function() {
+            document.getElementById(textOutputs[index]).innerText = this.value;
+        });
+    });
+
+    // --- Gallery Image Upload Handlers (FileReader API) ---
+    
+    // Team 1 Flag Upload
+    document.getElementById('inFlagFile1').addEventListener('change', function(e) {
+        if (e.target.files && e.target.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                document.getElementById('outFlag1').src = event.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        }
+    });
+
+    // Team 2 Flag Upload
+    document.getElementById('inFlagFile2').addEventListener('change', function(e) {
+        if (e.target.files && e.target.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                document.getElementById('outFlag2').src = event.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        }
+    });
+
+    // Custom Background Image Upload
+    document.getElementById('inBgFile').addEventListener('change', function(e) {
+        const poster = document.getElementById('posterArea');
+        if (e.target.files && e.target.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                poster.style.backgroundImage = `url('${event.target.result}')`;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        } else {
+            poster.style.backgroundImage = 'radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px)';
+            poster.style.backgroundColor = '#000000';
+        }
+    });
+
+    // --- Premium HD 1:1 Exporter Scale 3 ---
+    document.getElementById('downloadBtn').addEventListener('click', function() {
+        const poster = document.getElementById('posterArea');
+        const btn = this;
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin me-2"></i> Generating Square Image...`;
+        
+        html2canvas(poster, {
+            scale: 3, 
+            backgroundColor: "#000000",
+            useCORS: true 
+        }).then(canvas => {
+            const link = document.createElement('a');
+            link.download = 'FIFA26_Gallery_Square_Poster.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fa-solid fa-download me-2"></i> Download Poster (1:1)`;
+        }).catch(err => {
+            console.error(err);
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fa-solid fa-download me-2"></i> Download Poster (1:1)`;
+        });
+    });
+</script>
+
+</body>
+</html>
